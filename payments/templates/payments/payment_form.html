@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}ชำระเงิน Order #{{ order.id }} | TicketFlash{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>ชำระเงินสำหรับคำสั่งซื้อ #{{ order.id }}</h2>
+    <p><strong>รายการ:</strong> {{ order.event.title }} ({{ order.quantity }} ใบ)</p>
+    <p><strong>ยอดชำระทั้งหมด:</strong> {{ order.total_price|floatformat:2 }} บาท</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>เลือกช่องทางการชำระเงิน</label>
+            <select name="payment_method" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #cbd5e1;">
+                <option value="PromptPay QR">PromptPay QR Code</option>
+                <option value="Credit Card">บัตรเครดิต / เดบิต</option>
+            </select>
+        </div>
+        <button type="submit" class="btn">ยืนยันการชำระเงิน</button>
+        <a href="{% url 'order-success' order.pk %}" style="margin-left: 1rem;">ย้อนกลับ</a>
+    </form>
+</div>
+{% endblock %}

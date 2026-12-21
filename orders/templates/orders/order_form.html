@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}สั่งซื้อตั๋ว - {{ event.title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>สั่งซื้อตั๋ว: {{ event.title }}</h2>
+    <p>ราคาใบละ: <strong>{{ event.price|floatformat:2 }} บาท</strong> | คงเหลือ: {{ event.available_tickets }} ใบ</p>
+    {% if error_message %}
+    <div class="alert-error">{{ error_message }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn">ยืนยันการจองตั๋ว</button>
+        <a href="{% url 'event-detail' event.pk %}" style="margin-left: 1rem;">ยกเลิก</a>
+    </form>
+</div>
+{% endblock %}

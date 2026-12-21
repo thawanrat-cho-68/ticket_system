@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}จองตั๋วสำเร็จ! | TicketFlash{% endblock %}
+{% block content %}
+<div class="card">
+    <span class="badge">สถานะ: {{ order.get_status_display }}</span>
+    <h2>บันทึกคำสั่งซื้อสำเร็จ (Order #{{ order.id }})</h2>
+    <p><strong>คอนเสิร์ต:</strong> {{ order.event.title }}</p>
+    <p><strong>ผู้จอง:</strong> {{ order.customer_name }} ({{ order.customer_email }})</p>
+    <p><strong>จำนวน:</strong> {{ order.quantity }} ใบ</p>
+    <p><strong>ยอดรวมที่ต้องชำระ:</strong> {{ order.total_price|floatformat:2 }} บาท</p>
+    <hr>
+    {% if order.status == 'PENDING' %}
+    <a href="{% url 'payment-process' order.id %}" class="btn">ดำเนินการชำระเงิน</a>
+    {% endif %}
+    <a href="{% url 'event-home' %}" class="btn" style="background: #475569;">กลับหน้าหลัก</a>
+</div>
+{% endblock %}
